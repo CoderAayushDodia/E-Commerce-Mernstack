@@ -1,0 +1,39 @@
+const express = require("express");
+const mongoose = require("mongoose");
+const cookieParser = require("cookie-parser");
+const cors = require("cors");
+const authRouter = require("./routes/auth-routes/auth-routes"); //importing the auth routes from the auth-routes.js file
+
+mongoose
+  .connect(
+    // "mongodb+srv://aayushdodia2026:aayushdodia%402026inmongodb@cluster0.nhzeswp.mongodb.net/",
+    // "mongodb://aayushdodia2026:aayushdodia%402026inmongodb@ac-wzbgdhu-shard-00-00.nhzeswp.mongodb.net:27017,ac-wzbgdhu-shard-00-01.nhzeswp.mongodb.net:27017,ac-wzbgdhu-shard-00-02.nhzeswp.mongodb.net:27017/?ssl=true&replicaSet=atlas-low71x-shard-0&authSource=admin&appName=Cluster0"
+    // "mongodb+srv://aayushdodia2026:aayushdodia%402026inmongodb@cluster0.nhzeswp.mongodb.net/?appName=Cluster0",
+    "mongodb://aayushdodia2026:aayushdodia%402026inmongodb@ac-wzbgdhu-shard-00-00.nhzeswp.mongodb.net:27017,ac-wzbgdhu-shard-00-01.nhzeswp.mongodb.net:27017,ac-wzbgdhu-shard-00-02.nhzeswp.mongodb.net:27017/?ssl=true&replicaSet=atlas-low71x-shard-0&authSource=admin&appName=Cluster0",
+  )
+  .then(() => console.log("MongoDB Connected"))
+  .catch((error) => console.log(error));
+
+const app = express();
+const PORT = process.env.PORT || 5000;
+
+app.use(
+  cors({
+    origin: "http://localhost:5173",
+    methods: ["GET", "POST", "PUT", "DELETE"],
+    allowedHeaders: [
+      "Content-Type",
+      "Authorization",
+      "Cache-Control",
+      "Expires",
+      "Pragma",
+    ],
+    credentials: true,
+  }),
+);
+
+app.use(cookieParser());
+app.use(express.json());
+app.use("/api/auth", authRouter); //this is the route for the auth routes, we are using the authRouter instance from the auth-routes.js file
+
+app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
