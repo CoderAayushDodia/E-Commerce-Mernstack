@@ -3,6 +3,9 @@ const mongoose = require("mongoose");
 const cookieParser = require("cookie-parser");
 const cors = require("cors");
 const authRouter = require("./routes/auth-routes/auth-routes"); //importing the auth routes from the auth-routes.js file
+const adminProductsRouter = require("./routes/admin/products-routes") //importing the admin products routes from the products-routes.js file
+const shopProductsRouter = require("./routes/shop/shop-products-routes")
+const shopCartRouter = require("./routes/shop/cart-routes")
 
 mongoose
   .connect(
@@ -35,5 +38,8 @@ app.use(
 app.use(cookieParser());
 app.use(express.json());
 app.use("/api/auth", authRouter); //this is the route for the auth routes, we are using the authRouter instance from the auth-routes.js file
+app.use("/api/admin/products", adminProductsRouter); //this is the route name for the admin products routes, we are using the adminProductsRouter instance from the products-routes.js file
+app.use("/api/shop/products", shopProductsRouter);
+app.use("/api/shop/cart", shopCartRouter);
 
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
