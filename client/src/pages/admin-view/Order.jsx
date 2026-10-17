@@ -1,11 +1,8 @@
-import React from 'react'
+import AdminViewOrders from "@/components/admin-view/AdminViewOrders";
+import React from "react";
 
 function AdminOrder() {
-  return (
-    <div>
-      Admin Order 
-    </div>
-  )
+  return <AdminViewOrders />;
 }
 
-export default AdminOrder
+export default AdminOrder;

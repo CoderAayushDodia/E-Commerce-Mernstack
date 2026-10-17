@@ -4,7 +4,7 @@ import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { brandOptionsMap, cateogryOptionsMap } from "@/config";
 import React from "react";
 
-function ShoppingProductTile({ product, handleGetProductDetails, handleAddToCard }) {
+function ShoppingProductTile({ product, handleGetProductDetails, handleAddToCart }) {
   return (
     <Card className="w-full max-w-sm ms-auto pt-0">
       <div onClick={() => handleGetProductDetails(product?._id)}>
@@ -45,7 +45,7 @@ function ShoppingProductTile({ product, handleGetProductDetails, handleAddToCard
         </CardContent>
       </div>
         <CardFooter>
-          <Button onClick={()=>handleAddToCard(product._id)} className="w-full">Add to cart</Button>
+          <Button onClick={()=>handleAddToCart(product._id)} className="w-full">Add to cart</Button>
         </CardFooter>
     </Card>
   );

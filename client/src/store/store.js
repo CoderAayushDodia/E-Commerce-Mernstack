@@ -3,6 +3,7 @@ import authReducer from "./auth-slice";
 import adminProductSlice from "./admin/products-slice";
 import shopProductSlice from "./shop/shop-products-slice";
 import shopCartSlice from "./shop/cart-slice";
+import shopAddressSlice from "./shop/address-slice";
 
 const store = configureStore({
   reducer: {
@@ -10,6 +11,7 @@ const store = configureStore({
     adminProducts: adminProductSlice,
     shopProducts: shopProductSlice,
     shopCart: shopCartSlice,
+    shopAddress: shopAddressSlice,
   },
 });
 

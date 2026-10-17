@@ -16,7 +16,7 @@ import { ArrowUpDownIcon } from "lucide-react";
 import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import ShoppingProductTile from "./ShoppingProductTile";
-import { createSearchParams, useSearchParams } from "react-router-dom";
+import { useLocation, useSearchParams } from "react-router-dom";
 import ProductDetailsDialog from "@/components/shopping-view/ShoppingProductDetails";
 import { addToCart, fetchCartItems } from "@/store/shop/cart-slice";
 import { toast } from "sonner";
@@ -36,6 +36,7 @@ function createSearchParamsHelper(filterParams) {
 
 function ShoppingListing() {
   const dispatch = useDispatch();
+  const location = useLocation();
   const { productList, productDetails } = useSelector(
     (state) => state.shopProducts,
   );
@@ -95,7 +96,7 @@ function ShoppingListing() {
   useEffect(() => {
     setSort("price-lowtohigh");
     setFilters(JSON.parse(sessionStorage.getItem("filters")) || {});
-  }, []);
+  }, [location.key]);
 
   useEffect(() => {
     if (filters && Object.keys(filters).length > 0) {
@@ -161,7 +162,7 @@ function ShoppingListing() {
                   handleGetProductDetails={handleGetProductDetails}
                   key={productItem._id}
                   product={productItem}
-                  handleAddToCard={handleAddToCart}
+                  handleAddToCart={handleAddToCart}
                 />
               ))
             : null}

@@ -2,8 +2,11 @@ import React from "react";
 import { SheetContent, SheetHeader, SheetTitle } from "../ui/sheet";
 import { Button } from "../ui/button";
 import CartItemsContent from "./CartItemsContent";
+import { useNavigate } from "react-router-dom";
 
-function UserCartItemsContent({ cartItems }) {
+function UserCartItemsContent({ cartItems, setOpenCartSheet }) {
+  const navigate = useNavigate();
+
   const totalCartAmount =
     cartItems && cartItems.length > 0
       ? cartItems.reduce(
@@ -25,7 +28,7 @@ function UserCartItemsContent({ cartItems }) {
       <div className="mt-8 space-y-4 px-4">
         {cartItems && cartItems.length > 0
           ? cartItems.map((item) => (
-              <CartItemsContent key={item.productId} cartItems={item} />
+              <CartItemsContent key={item.productId || item._id} cartItems={item} />
             ))
           : null}
       </div>
@@ -35,7 +38,14 @@ function UserCartItemsContent({ cartItems }) {
           <span className="font-bold">${totalCartAmount}</span>
         </div>
       </div>
-      <Button className="w-full mt-5">Checkout</Button>
+      <Button
+        onClick={() => {
+          (navigate("/shop/checkout"), setOpenCartSheet(false));
+        }}
+        className="w-full mt-5"
+      >
+        Checkout
+      </Button>
     </SheetContent>
   );
 }
