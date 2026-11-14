@@ -1,11 +1,27 @@
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardFooter,
+  CardHeader,
+} from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import React from "react";
 
-function ShoppingAddressCard({ addressInfo, handleDeleteAddress, handleEditAddress }) {
+function ShoppingAddressCard({
+  addressInfo,
+  handleDeleteAddress,
+  handleEditAddress,
+  setCurrentSelectedAddress,
+}) {
   return (
-    <Card>
+    <Card
+      onClick={
+        setCurrentSelectedAddress
+          ? () => setCurrentSelectedAddress(addressInfo)
+          : null
+      }
+    >
       <CardContent className="grid p-4 gap-4">
         <Label>Address : {addressInfo?.address}</Label>
         <Label>City : {addressInfo?.city}</Label>

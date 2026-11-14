@@ -40,7 +40,7 @@ function ShoppingViewOrderDetails() {
           <div className="grid gap-4">
             <div className="grid gap-2">
               <div className="font-medium">
-                <div className="grid gap-0 5 text-muted-foreground">
+                <div className="grid gap-0.5 text-muted-foreground">
                   <span>John Doe</span>
                   <span>Address</span>
                   <span>City</span>
