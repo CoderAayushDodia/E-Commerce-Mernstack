@@ -3,7 +3,7 @@ const mongoose = require("mongoose");
 const OrderSchema = new mongoose.Schema({
     userId: String,
     cartId: String,
-    cartitems: [
+    cartItems: [
         {
             productId: String,
             title: String,

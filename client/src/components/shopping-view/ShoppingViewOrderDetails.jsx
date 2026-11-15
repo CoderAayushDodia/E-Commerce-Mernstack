@@ -3,27 +3,34 @@ import CommonForm from "../comman/Form";
 import { SelectSeparator } from "../ui/select";
 import { Label } from "../ui/label";
 import { DialogContent } from "../ui/dialog";
+import { Badge } from "../ui/badge";
 
-function ShoppingViewOrderDetails() {
+function ShoppingViewOrderDetails({ orderDetails }) {
   return (
     <DialogContent className="sm:max-w-150">
       <div className="grid gap-6">
         <div className="grid gap-2">
           <div className="flex items-center justify-between mt-4">
             <p className="font-medium">Order ID</p>
-            <Label>451263</Label>
+            <Label>{orderDetails?._id}</Label>
           </div>
           <div className="flex items-center justify-between mt-2">
             <p className="font-medium">Order Date</p>
-            <Label>29/06/2023</Label>
-          </div>
-          <div className="flex items-center justify-between mt-2">
-            <p className="font-medium">Order Status</p>
-            <Label>In Process</Label>
+            <Label>{orderDetails?.orderDate.split("T")[0]}</Label>
           </div>
           <div className="flex items-center justify-between mt-2">
             <p className="font-medium">Order Price</p>
-            <Label>$1000</Label>
+            <Label>${orderDetails?.totalAmount?.toFixed(2)}</Label>
+          </div>
+          <div className="flex items-center justify-between mt-2">
+            <p className="font-medium">Order Status</p>
+            <Label>
+              <Badge
+                className={`px-3 py-1 ${orderDetails?.orderStatus === "confirmed" ? "bg-green-500" : "bg-black"}`}
+              >
+                {orderDetails?.orderStatus}
+              </Badge>
+            </Label>
           </div>
           <SelectSeparator />
           <div className="grid gap-4">

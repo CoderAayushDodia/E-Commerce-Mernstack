@@ -5,6 +5,7 @@ import { useDispatch, useSelector } from "react-redux";
 import UserCartItemsContent from "@/components/shopping-view/CartItemsContent";
 import { Button } from "@/components/ui/button";
 import { createNewOrder } from "@/store/shop/order-slice";
+import { toast } from "sonner";
 // import { createNewOrder } from "@/store/shop/order-slice";
 
 function ShoppingCheckout() {
@@ -31,6 +32,19 @@ function ShoppingCheckout() {
       : 0;
 
   function handleInitiatePaypalPayment() {
+
+    if(cartItems.length === 0){
+      toast.error('Your cart is empty. Please add some items to proceed.');
+
+      return;
+    }
+
+    if(currentSelectedAddress === null){
+      toast.error('Please select one address to proceed.');
+
+      return;
+    }
+
     const orderData = {
       userId: user?.id,
       cartId: cartItems?._id,
