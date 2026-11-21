@@ -4,8 +4,12 @@ import { SelectSeparator } from "../ui/select";
 import { Label } from "../ui/label";
 import { DialogContent } from "../ui/dialog";
 import { Badge } from "../ui/badge";
+import { useSelector } from "react-redux";
 
 function ShoppingViewOrderDetails({ orderDetails }) {
+
+  const {user} = useSelector(state => state.auth);
+
   return (
     <DialogContent className="sm:max-w-150">
       <div className="grid gap-6">
@@ -23,10 +27,18 @@ function ShoppingViewOrderDetails({ orderDetails }) {
             <Label>${orderDetails?.totalAmount?.toFixed(2)}</Label>
           </div>
           <div className="flex items-center justify-between mt-2">
+            <p className="font-medium">Payment Method</p>
+            <Label>{orderDetails?.paymentMethod}</Label>
+          </div>
+          <div className="flex items-center justify-between mt-2">
+            <p className="font-medium">Payment Status</p>
+            <Label>{orderDetails?.paymentStatus}</Label>
+          </div>
+          <div className="flex items-center justify-between mt-2">
             <p className="font-medium">Order Status</p>
             <Label>
               <Badge
-                className={`px-3 py-1 ${orderDetails?.orderStatus === "confirmed" ? "bg-green-500" : "bg-black"}`}
+                className={`px-3 py-1 ${orderDetails?.orderStatus === "confirmed" ? "bg-green-500" : orderDetails?.orderStatus === "rejected" ? "bg-red-600" : "bg-black"}`}
               >
                 {orderDetails?.orderStatus}
               </Badge>
@@ -37,10 +49,15 @@ function ShoppingViewOrderDetails({ orderDetails }) {
             <div className="grid gap-2">
               <div className="font-medium">Order Details</div>
               <ul className="grid gap-3">
-                <li className="flex items-center justify-between">
-                  <span>Product One</span>
-                  <span>$100</span>
-                </li>
+                {orderDetails?.cartItems && orderDetails?.cartItems.length > 0
+                  ? orderDetails?.cartItems.map((item) => (
+                      <li className="flex items-center justify-between">
+                        <span>Title : {item.title}</span>
+                        <span>Quantity : {item.quantity}</span>
+                        <span>Price : ${item.price}</span>
+                      </li>
+                    ))
+                  : null}
               </ul>
             </div>
           </div>
@@ -48,12 +65,12 @@ function ShoppingViewOrderDetails({ orderDetails }) {
             <div className="grid gap-2">
               <div className="font-medium">
                 <div className="grid gap-0.5 text-muted-foreground">
-                  <span>John Doe</span>
-                  <span>Address</span>
-                  <span>City</span>
-                  <span>Pincode</span>
-                  <span>Phone</span>
-                  <span>Notes</span>
+                  <span>{user.userName}</span>
+                  <span>{orderDetails?.addressInfo?.address}</span>
+                  <span>{orderDetails?.addressInfo?.city}</span>
+                  <span>{orderDetails?.addressInfo?.pincode}</span>
+                  <span>{orderDetails?.addressInfo?.phone}</span>
+                  <span>{orderDetails?.addressInfo?.notes}</span>
                 </div>
               </div>
             </div>

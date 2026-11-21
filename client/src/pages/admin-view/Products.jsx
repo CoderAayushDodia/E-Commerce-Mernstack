@@ -39,7 +39,7 @@ function AdminProducts() {
 
   function onSubmit(e) {
     e.preventDefault();
-    console.log("Form Data", formData);
+    // console.log("Form Data", formData);
 
     currentEditedId !== null
       ? dispatch(editProduct({ id: currentEditedId, formData })).then(

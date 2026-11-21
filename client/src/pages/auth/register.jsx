@@ -29,9 +29,7 @@ function AuthRegister() {
       console.log("Full response", data);
       if (data?.payload?.success) {
         console.log("Navigating Now...");
-        // toast({
-        //   title: data?.payload?.message,
-        // });
+        
         toast.success(data?.payload?.message);
         navigate("/auth/login");
       } else {
@@ -40,7 +38,7 @@ function AuthRegister() {
     });
   }
 
-  console.log(formData);
+  // console.log(formData);
 
   return (
     <div className="mx-auto w-full max-w-md space-y-6">

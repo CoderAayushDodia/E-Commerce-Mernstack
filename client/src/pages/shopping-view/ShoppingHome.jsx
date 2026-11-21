@@ -89,7 +89,7 @@ function ShoppingHome() {
     });
   }
 
-  console.log("Product List", productList);
+  // console.log("Product List", productList);
 
   useEffect(() => {
     if (productDetails !== null) setOpenDetailsDialog(true);

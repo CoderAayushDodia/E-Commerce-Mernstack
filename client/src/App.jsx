@@ -22,6 +22,7 @@ import { checkAuth } from "./store/auth-slice";
 import { Skeleton } from "@/components/ui/skeleton";
 import PaypalReturnPage from "./pages/shopping-view/paypalReturn";
 import PaymentSuccessPage from "./pages/shopping-view/paymentSuccess";
+import SearchProducts from "./pages/shopping-view/ShoppingSearch";
 
 function App() {
   // const isAuthenticated = false;
@@ -41,7 +42,7 @@ function App() {
 
   if (isLoading) return <Skeleton className="h-[600px] bg-black w-[600px]" />;
 
-  console.log(isLoading, user);
+  // console.log(isLoading, user);
 
   return (
     <div className="flex flex-col overflow-hidden bg-white">
@@ -91,6 +92,7 @@ function App() {
           <Route path="account" element={<ShoppingAccount />} />
           <Route path="paypal-return" element={<PaypalReturnPage />} />
           <Route path="payment-success" element={<PaymentSuccessPage />} />
+          <Route path="search" element={<SearchProducts />} />
         </Route>
         <Route path="*" element={<NotFound />}></Route>
         <Route path="/unauth-page" element={<UnAuthPage />}></Route>

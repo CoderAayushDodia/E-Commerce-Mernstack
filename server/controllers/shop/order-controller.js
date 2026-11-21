@@ -1,6 +1,7 @@
 const paypal = require("../../helpers/paypal");
 const Order = require("../../models/Order");
 const Cart = require("../../models/Cart");
+const Product = require("../../models/Products");
 
 const createOrder = async (req, res) => {
   try {
@@ -113,6 +114,20 @@ const capturePayment = async (req, res) => {
     order.paymentId = paymentId;
     order.payerId = payerId;
 
+    for (let item of order.cartItems) {
+      let product = await Product.findById(item.productId);
+      if (!product) {
+        return res.status(404).json({
+          success: false,
+          message: `Not enough stock for this product ${product.title}`,
+        });
+      }
+
+      product.totalStock -= item.quantity;
+
+      await product.save();
+    }
+
     const getCartId = order.cartId;
     await Cart.findByIdAndDelete(getCartId);
 
@@ -134,20 +149,20 @@ const capturePayment = async (req, res) => {
 
 const getAllOrdersByUser = async (req, res) => {
   try {
-    const {userId} = req.params;
+    const { userId } = req.params;
 
-    const orders = await Order.find({userId})
-    if(!orders.length){
+    const orders = await Order.find({ userId });
+    if (!orders.length) {
       return res.status(404).json({
         success: false,
         message: "No orders found!",
-      })
+      });
     }
 
     res.status(200).json({
       success: true,
       data: orders,
-    })
+    });
   } catch (e) {
     console.log(e);
     res.status(500).json({
@@ -159,19 +174,19 @@ const getAllOrdersByUser = async (req, res) => {
 
 const getOrderDetails = async (req, res) => {
   try {
-    const {id} = req.params;
-    const order = await Order.findById(id)
-    if(!order){
+    const { id } = req.params;
+    const order = await Order.findById(id);
+    if (!order) {
       return res.status(404).json({
         success: false,
         message: "Order not found!",
-      })
+      });
     }
 
     res.status(200).json({
       success: true,
       data: order,
-    })
+    });
   } catch (e) {
     console.log(e);
     res.status(500).json({
@@ -181,4 +196,9 @@ const getOrderDetails = async (req, res) => {
   }
 };
 
-module.exports = { createOrder, capturePayment, getAllOrdersByUser, getOrderDetails };
+module.exports = {
+  createOrder,
+  capturePayment,
+  getAllOrdersByUser,
+  getOrderDetails,
+};

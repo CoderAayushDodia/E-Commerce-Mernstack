@@ -15,8 +15,8 @@ function ShoppingCheckout() {
   const [currentSelectedAddress, setCurrentSelectedAddress] = useState(null);
   const dispatch = useDispatch();
   const [isPaymentStart, setIsPaymentStart] = useState(false);
-  console.log(cartItems, "cartitems");
-  console.log(currentSelectedAddress, "currentSelectedAddress");
+  // console.log(cartItems, "cartitems");
+  // console.log(currentSelectedAddress, "currentSelectedAddress");
 
   const totalCartAmount =
     cartItems && cartItems.items && cartItems.items.length > 0
@@ -76,7 +76,7 @@ function ShoppingCheckout() {
       payerId: "",
     };
 
-    console.log(orderData, "orderData");
+    // console.log(orderData, "orderData");
 
     dispatch(createNewOrder(orderData)).then((data) => {
       console.log(data, "order created");

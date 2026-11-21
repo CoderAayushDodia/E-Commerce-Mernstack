@@ -28,7 +28,7 @@ function UserCartItemsContent({ cartItems, setOpenCartSheet }) {
       <div className="mt-8 space-y-4 px-4">
         {cartItems && cartItems.length > 0
           ? cartItems.map((item) => (
-              <CartItemsContent key={item.productId || item._id} cartItems={item} />
+              <CartItemsContent key={item.productId || item._id} cartItem={item} />
             ))
           : null}
       </div>
