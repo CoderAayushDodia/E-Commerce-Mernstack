@@ -32,15 +32,14 @@ function ShoppingCheckout() {
       : 0;
 
   function handleInitiatePaypalPayment() {
-
-    if(cartItems.length === 0){
-      toast.error('Your cart is empty. Please add some items to proceed.');
+    if (cartItems.length === 0) {
+      toast.error("Your cart is empty. Please add some items to proceed.");
 
       return;
     }
 
-    if(currentSelectedAddress === null){
-      toast.error('Please select one address to proceed.');
+    if (currentSelectedAddress === null) {
+      toast.error("Please select one address to proceed.");
 
       return;
     }
@@ -103,12 +102,13 @@ function ShoppingCheckout() {
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-5 p-5">
         <ShoppingAddress
+          selectedId={currentSelectedAddress}
           setCurrentSelectedAddress={setCurrentSelectedAddress}
         />
         <div className="flex flex-col gap-4">
           {cartItems && cartItems.items && cartItems.items.length > 0
             ? cartItems.items.map((item) => (
-                <UserCartItemsContent key={item._id} cartItems={item} />
+                <UserCartItemsContent key={item.productId} cartItem={item} />
               ))
             : null}
           <div className="mt-8 space-y-4">
@@ -119,7 +119,9 @@ function ShoppingCheckout() {
           </div>
           <div className="mt-4 w-full">
             <Button onClick={handleInitiatePaypalPayment} className="w-full">
-              Checkout with paypal
+              {isPaymentStart
+                ? "Processing Paypal Payment..."
+                : "Checkout with Paypal"}
             </Button>
           </div>
         </div>

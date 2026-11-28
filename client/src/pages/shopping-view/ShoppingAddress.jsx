@@ -20,7 +20,7 @@ const initialAddressFormData = {
   notes: "",
 };
 
-function ShoppingAddress({ setCurrentSelectedAddress }) {
+function ShoppingAddress({ setCurrentSelectedAddress, selectedId }) {
   const [formData, setFormData] = useState(initialAddressFormData);
   const dispatch = useDispatch();
   const { user } = useSelector((state) => state.auth);
@@ -114,6 +114,7 @@ function ShoppingAddress({ setCurrentSelectedAddress }) {
                 addressInfo={singalAddressItem}
                 handleEditAddress={handleEditAddress}
                 setCurrentSelectedAddress={setCurrentSelectedAddress}
+                selectedId={selectedId}
               />
             ))
           : null}

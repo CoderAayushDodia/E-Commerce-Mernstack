@@ -13,7 +13,10 @@ function ShoppingAddressCard({
   handleDeleteAddress,
   handleEditAddress,
   setCurrentSelectedAddress,
+  selectedId,
 }) {
+  const isSelected = selectedId?._id === addressInfo?._id
+
   return (
     <Card
       onClick={
@@ -21,8 +24,11 @@ function ShoppingAddressCard({
           ? () => setCurrentSelectedAddress(addressInfo)
           : null
       }
+      className={`cursor-pointer border-red-700 ${isSelected ? "border-red-900 border-[3px]" : "border-black"}`}
     >
-      <CardContent className="grid p-4 gap-4">
+      <CardContent
+        className={`${selectedId === addressInfo?._id ? "border-black" : ""} grid p-4 gap-4`}
+      >
         <Label>Address : {addressInfo?.address}</Label>
         <Label>City : {addressInfo?.city}</Label>
         <Label>Pincode : {addressInfo?.pincode}</Label>
@@ -30,8 +36,14 @@ function ShoppingAddressCard({
         <Label>Notes : {addressInfo?.notes}</Label>
       </CardContent>
       <CardFooter className=" p-3 flex justify-between">
-        <Button onClick={() => handleEditAddress(addressInfo)}>Edit</Button>
-        <Button onClick={() => handleDeleteAddress(addressInfo)}>Delete</Button>
+        <Button onClick={(e) => {
+            e.stopPropagation();
+            handleEditAddress(addressInfo);
+          }}>Edit</Button>
+        <Button onClick={(e) => {
+            e.stopPropagation();
+            handleDeleteAddress(addressInfo);
+          }}>Delete</Button>
       </CardFooter>
     </Card>
   );
