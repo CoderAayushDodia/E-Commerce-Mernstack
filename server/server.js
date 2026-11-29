@@ -1,3 +1,5 @@
+require("dotenv").config();
+
 const express = require("express");
 const mongoose = require("mongoose");
 const cookieParser = require("cookie-parser");
@@ -16,9 +18,9 @@ const commonFeatureRouter = require("./routes/common/feature-routes");
 mongoose
   .connect(
     // "mongodb+srv://aayushdodia2026:aayushdodia%402026inmongodb@cluster0.nhzeswp.mongodb.net/",
-    // "mongodb://aayushdodia2026:aayushdodia%402026inmongodb@ac-wzbgdhu-shard-00-00.nhzeswp.mongodb.net:27017,ac-wzbgdhu-shard-00-01.nhzeswp.mongodb.net:27017,ac-wzbgdhu-shard-00-02.nhzeswp.mongodb.net:27017/?ssl=true&replicaSet=atlas-low71x-shard-0&authSource=admin&appName=Cluster0"
+    process.env.MONGO_URL
     // "mongodb+srv://aayushdodia2026:aayushdodia%402026inmongodb@cluster0.nhzeswp.mongodb.net/?appName=Cluster0",
-    "mongodb://aayushdodia2026:aayushdodia%402026inmongodb@ac-wzbgdhu-shard-00-00.nhzeswp.mongodb.net:27017,ac-wzbgdhu-shard-00-01.nhzeswp.mongodb.net:27017,ac-wzbgdhu-shard-00-02.nhzeswp.mongodb.net:27017/?ssl=true&replicaSet=atlas-low71x-shard-0&authSource=admin&appName=Cluster0",
+    // "mongodb://aayushdodia2026:aayushdodia%402026inmongodb@ac-wzbgdhu-shard-00-00.nhzeswp.mongodb.net:27017,ac-wzbgdhu-shard-00-01.nhzeswp.mongodb.net:27017,ac-wzbgdhu-shard-00-02.nhzeswp.mongodb.net:27017/?ssl=true&replicaSet=atlas-low71x-shard-0&authSource=admin&appName=Cluster0",
   )
   .then(() => console.log("MongoDB Connected"))
   .catch((error) => console.log(error));
@@ -28,7 +30,7 @@ const PORT = process.env.PORT || 5000;
 
 app.use(
   cors({
-    origin: "http://localhost:5173",
+    origin: process.env.CLIENT_BASE_URL,
     methods: ["GET", "POST", "PUT", "DELETE"],
     allowedHeaders: [
       "Content-Type",
@@ -50,8 +52,8 @@ app.use("/api/shop/products", shopProductsRouter);
 app.use("/api/shop/cart", shopCartRouter);
 app.use("/api/shop/address", shopAddressRouter);
 app.use("/api/shop/order", shopOrderRouter);
-app.use("/api/shop/search", shopSearchRouter); 
-app.use("/api/shop/review", shopReviewRouter); 
-app.use("/api/common/feature", commonFeatureRouter); 
+app.use("/api/shop/search", shopSearchRouter);
+app.use("/api/shop/review", shopReviewRouter);
+app.use("/api/common/feature", commonFeatureRouter);
 
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
