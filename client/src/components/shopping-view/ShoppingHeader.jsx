@@ -19,7 +19,7 @@ import {
   DropdownMenuTrigger,
 } from "../ui/dropdown-menu";
 import { Avatar, AvatarFallback } from "../ui/avatar";
-import { logoutUser } from "@/store/auth-slice";
+import { logoutUser, resetTokenAndCredentials } from "@/store/auth-slice";
 import UserCartItemsContent from "./CartWrapper";
 import { fetchCartItems } from "@/store/shop/cart-slice";
 import { Label } from "../ui/label";
@@ -68,7 +68,10 @@ function HeaderRightContent() {
   const dispatch = useDispatch();
 
   function handleLogout() {
-    dispatch(logoutUser());
+    // dispatch(logoutUser());
+    dispatch(resetTokenAndCredentials());
+    sessionStorage.clear();
+    navigate("/auth/login");
   }
 
   useEffect(() => {
@@ -85,7 +88,9 @@ function HeaderRightContent() {
           onClick={() => setOpenCartSheet(true)}
         >
           <ShoppingCart className="h-6 w-6" />
-          <span className="absolute -top-0.5 -right-0.5 font-bold text-sm">{cartItems?.items?.length || 0}</span>
+          <span className="absolute -top-0.5 -right-0.5 font-bold text-sm">
+            {cartItems?.items?.length || 0}
+          </span>
           <span className="sr-only">User cart</span>
         </Button>
         <UserCartItemsContent
